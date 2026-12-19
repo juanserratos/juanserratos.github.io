@@ -28,6 +28,34 @@
       "status": "read",
       "statusLabel": { "en": "Finished", "fr": "Termin\u00e9", "es": "Terminado" },
       "notes": "Pretty good. Nothing really too new in here if you already know about this stuff but I think the exposition is good."
+    },
+    {
+      "title": "When Genius Failed: The Rise and Fall of Long-Term Capital Management",
+      "author": "Roger Lowenstein",
+      "status": "read",
+      "statusLabel": { "en": "Finished", "fr": "Terminé", "es": "Terminado" },
+      "notes": ""
+    },
+    {
+      "title": "Trading at the Speed of Light: How Ultrafast Algorithms Are Transforming Financial Markets",
+      "author": "Donald MacKenzie",
+      "status": "read",
+      "statusLabel": { "en": "Finished", "fr": "Terminé", "es": "Terminado" },
+      "notes": ""
+    },
+    {
+      "title": "Diary of a Very Bad Year: Confessions of an Anonymous Hedge Fund Manager",
+      "author": "n+1, ed. Keith Gessen",
+      "status": "read",
+      "statusLabel": { "en": "Finished", "fr": "Terminé", "es": "Terminado" },
+      "notes": ""
+    },
+    {
+      "title": "Ludwig Wittgenstein",
+      "author": "Edward Kanterian",
+      "status": "read",
+      "statusLabel": { "en": "Finished", "fr": "Terminé", "es": "Terminado" },
+      "notes": ""
     }
   ]
 }
