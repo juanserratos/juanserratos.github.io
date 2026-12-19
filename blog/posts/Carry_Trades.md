@@ -1,3 +1,0 @@
-# Carry Trades
-
-## Carry Trades

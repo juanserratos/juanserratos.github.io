@@ -107,14 +107,14 @@
   const STRAT_NAMES = ['Optimal', 'Greedy', 'Random'];
 
   /* ── Timing (ms) ───────────────────────────────────────────────────────── */
-  const T_IDLE     = 450;
-  const T_THINK    = 500;
-  const T_TAKE     = 450;
-  const T_CHECK    = 250;
-  const T_GAMEOVER = 2200;
+  const T_IDLE     = 600;
+  const T_THINK    = 900;   // chosen cards are highlighted
+  const T_TAKE     = 900;
+  const T_CHECK    = 400;
+  const T_GAMEOVER = 2800;
 
   /* ── Layout ─────────────────────────────────────────────────────────────── */
-  let W, H, CW, CH, PS;
+  let W, H, CW, CH, PS, U;   // U = base unit for text sizes
   let tableCache = null;
   let tableCacheW = 0, tableCacheH = 0;
 
@@ -144,10 +144,12 @@
   function resize() {
     const wrap = canvas.parentElement;
     if (!wrap) return;
-    const rect = wrap.getBoundingClientRect();
+    const score = document.getElementById('gameScore');
     const dpr = window.devicePixelRatio || 1;
-    const cw = Math.floor(rect.width);
-    const ch = Math.floor(rect.height);
+    const cw = Math.floor(wrap.clientWidth);
+    // The score bar shares the wrapper; leave room for it so the canvas
+    // is shown at the size it is drawn (otherwise it gets squashed).
+    const ch = Math.floor(wrap.clientHeight - (score ? score.offsetHeight : 0));
     canvas.width = cw * dpr;
     canvas.height = ch * dpr;
     canvas.style.width = cw + 'px';
@@ -155,9 +157,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     W = cw;
     H = ch;
-    const cwFromW = Math.floor(W / 10);
-    const cwFromH = Math.floor(H / 10);
-    CW = Math.max(24, Math.min(48, Math.min(cwFromW, cwFromH)));
+    U = Math.min(W / 38, H / 28);
+    CW = Math.max(24, Math.min(64, Math.floor(W / 9), Math.floor(H * 0.13)));
     CH = Math.floor(CW * 1.45);
     PS = Math.max(1, Math.floor(CW / 16));
   }
@@ -289,7 +290,7 @@
 
   function cardFanOffset() {
     // Vertical offset between overlapping cards in a pile
-    return Math.max(8, Math.floor(CH * 0.2));
+    return Math.max(8, Math.floor(CH * 0.24));
   }
 
   /* ── Drawing primitives ─────────────────────────────────────────────────── */
@@ -388,12 +389,14 @@
 
   /* ── Table ──────────────────────────────────────────────────────────────── */
   function buildTableCache() {
+    const dpr = window.devicePixelRatio || 1;
     tableCache = document.createElement('canvas');
-    tableCache.width = W;
-    tableCache.height = H;
+    tableCache.width = Math.round(W * dpr);
+    tableCache.height = Math.round(H * dpr);
     tableCacheW = W;
     tableCacheH = H;
     const tc = tableCache.getContext('2d');
+    tc.scale(dpr, dpr);
 
     tc.fillStyle = P.wood;
     tc.fillRect(0, 0, W, H);
@@ -425,27 +428,28 @@
 
   function drawTable() {
     if (!tableCache || tableCacheW !== W || tableCacheH !== H) buildTableCache();
-    ctx.drawImage(tableCache, 0, 0);
+    ctx.drawImage(tableCache, 0, 0, W, H);
   }
 
   /* ── Draw pile of cards ─────────────────────────────────────────────────── */
-  function drawPile(pileIdx, layout, excludeFromTop) {
+  function drawPile(pileIdx, layout, excludeFromTop, highlightFromTop) {
     const pile = piles[pileIdx];
     const pos = layout[pileIdx];
     const offset = cardFanOffset();
     const drawCount = pile.length - (excludeFromTop || 0);
+    const firstHighlighted = pile.length - (highlightFromTop || 0);
 
     for (let i = 0; i < drawCount; i++) {
       const card = pile[i];
       const cy = pos.y + i * offset;
-      drawCardFace(pos.x, cy, card.rank, card.suit);
+      drawCardFace(pos.x, cy, card.rank, card.suit, null, null, i >= firstHighlighted);
     }
   }
 
   /* ── Nim-sum display ────────────────────────────────────────────────────── */
   function drawNimSum() {
     const m = tableMargin();
-    const fs = Math.max(8, Math.floor(W * 0.022));
+    const fs = Math.max(9, Math.floor(U * 0.8));
 
     const sizes = piles.map(p => p.length);
     const xs = nimSum(piles);
@@ -468,27 +472,27 @@
     const centerY = Math.floor((feltTop + pilesTop) / 2);
     const startY = Math.max(feltTop + lineH / 2, centerY - blockH / 2);
 
-    const decX = W / 2 - Math.floor(W * 0.06);
-    const binX = W / 2 + Math.floor(W * 0.04);
+    const decX = Math.floor(W / 2 - fs * 0.6);
+    const binX = Math.floor(W / 2 + fs * 0.6);
 
     for (let i = 0; i < sizes.length; i++) {
       ctx.fillStyle = P.muted;
       ctx.textAlign = 'right';
       ctx.fillText(sizes[i].toString(), decX, startY + i * lineH);
       ctx.textAlign = 'left';
-      ctx.fillText(parts[i], binX - Math.floor(W * 0.03), startY + i * lineH);
+      ctx.fillText(parts[i], binX, startY + i * lineH);
     }
 
     // XOR line
     const lineY = startY + sizes.length * lineH - lineH / 2;
     ctx.fillStyle = P.muted;
-    const lineW = Math.floor(W * 0.14);
-    ctx.fillRect(W / 2 - lineW / 2, lineY, lineW, 1);
+    const lineX = decX - fs * 2.2;
+    ctx.fillRect(lineX, lineY, binX + fs * 2 - lineX, 1);
 
     // XOR label
     ctx.textAlign = 'right';
     ctx.fillStyle = P.muted;
-    ctx.fillText('⊕', decX - Math.floor(W * 0.02), startY + sizes.length * lineH);
+    ctx.fillText('⊕', decX - fs * 1.4, startY + sizes.length * lineH);
 
     // Result
     const resY = startY + sizes.length * lineH;
@@ -497,13 +501,13 @@
     ctx.textAlign = 'right';
     ctx.fillText(xs.toString(), decX, resY);
     ctx.textAlign = 'left';
-    ctx.fillText(xorStr, binX - Math.floor(W * 0.03), resY);
+    ctx.fillText(xorStr, binX, resY);
   }
 
   /* ── Player info ────────────────────────────────────────────────────────── */
   function drawPlayerInfo() {
     const m = tableMargin();
-    const fs = Math.max(9, Math.floor(W * 0.026));
+    const fs = Math.max(10, Math.floor(U * 1.1));
 
     // Player A (left side, near top)
     const infoY = Math.floor(H * 0.26);
@@ -514,7 +518,7 @@
     // A label
     ctx.fillStyle = P.pA;
     ctx.fillText('A', m + 8, infoY);
-    ctx.font = `${Math.max(8, Math.floor(W * 0.02))}px monospace`;
+    ctx.font = `${Math.max(9, Math.floor(U * 0.8))}px monospace`;
     ctx.fillStyle = P.muted;
     ctx.fillText(STRAT_NAMES[stratA], m + 8, infoY + fs + 2);
 
@@ -523,7 +527,7 @@
     ctx.textAlign = 'right';
     ctx.fillStyle = P.pB;
     ctx.fillText('B', W - m - 8, infoY);
-    ctx.font = `${Math.max(8, Math.floor(W * 0.02))}px monospace`;
+    ctx.font = `${Math.max(9, Math.floor(U * 0.8))}px monospace`;
     ctx.fillStyle = P.muted;
     ctx.textAlign = 'right';
     ctx.fillText(STRAT_NAMES[stratB], W - m - 8, infoY + fs + 2);
@@ -533,7 +537,7 @@
   function drawActiveIndicator(now) {
     if (winner !== null) return;
     const m = tableMargin();
-    const fs = Math.max(9, Math.floor(W * 0.026));
+    const fs = Math.max(10, Math.floor(U * 1.1));
     const infoY = Math.floor(H * 0.26);
 
     const pulse = 0.6 + 0.4 * Math.sin(now * 0.005);
@@ -544,7 +548,7 @@
     ctx.fillStyle = color;
 
     // Small triangle indicator
-    const triSize = Math.max(4, Math.floor(W * 0.012));
+    const triSize = Math.max(4, Math.floor(U * 0.4));
     if (activePlayer === 0) {
       const tx = m + 8 + ctx.measureText('A').width + 6;
       // Not accurate without font set, use fixed offset
@@ -567,7 +571,7 @@
 
   /* ── Pile size labels ───────────────────────────────────────────────────── */
   function drawPileLabels(layout) {
-    const fs = Math.max(9, Math.floor(W * 0.024));
+    const fs = Math.max(9, Math.floor(U * 0.85));
     ctx.font = `bold ${fs}px monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -582,6 +586,27 @@
     }
   }
 
+  /* ── Caption: the move being made, or who is to move ────────────────────── */
+  function drawCaption() {
+    if (phase === PH.OVER) return;
+    const m = tableMargin();
+    const fs = Math.max(9, Math.floor(U * 0.85));
+    const name = activePlayer === 0 ? 'A' : 'B';
+    let text;
+    if (phase === PH.THINK || phase === PH.TAKE || phase === PH.CHECK) {
+      text = `${name} takes ${moveCount} from pile ${movePile + 1}`;
+    } else {
+      // Nim-sum 0 means the player to move loses against perfect play.
+      const losing = nimSum(piles) === 0;
+      text = `${name} to move · ${losing ? 'losing' : 'winning'} position`;
+    }
+    ctx.font = `${fs}px monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = P.text;
+    ctx.fillText(text, W / 2, H - m - fs);
+  }
+
   /* ── Phase logic ────────────────────────────────────────────────────────── */
   function setPhase(p, now) {
     phase = p;
@@ -594,12 +619,7 @@
     switch (phase) {
       case PH.IDLE:
         if (elapsed >= T_IDLE) {
-          setPhase(PH.THINK, now);
-        }
-        break;
-
-      case PH.THINK:
-        if (elapsed >= T_THINK) {
+          // Choose now so the chosen cards can be highlighted while "thinking"
           const strat = activePlayer === 0 ? stratA : stratB;
           const move = aiChoose(strat);
           if (!move) {
@@ -614,6 +634,12 @@
           moveCount = move.count;
           // Cards to remove are from the top of the pile
           moveCards = piles[movePile].slice(piles[movePile].length - moveCount);
+          setPhase(PH.THINK, now);
+        }
+        break;
+
+      case PH.THINK:
+        if (elapsed >= T_THINK) {
           setPhase(PH.TAKE, now);
         }
         break;
@@ -674,6 +700,9 @@
       if (phase === PH.TAKE && i === movePile) {
         // Draw pile excluding cards being animated
         drawPile(i, layout, moveCount);
+      } else if (phase === PH.THINK && i === movePile) {
+        // Highlight the cards about to be taken
+        drawPile(i, layout, 0, moveCount);
       } else {
         drawPile(i, layout, 0);
       }
@@ -681,50 +710,32 @@
 
     // Draw pile labels
     drawPileLabels(layout);
+    drawCaption();
 
-    // ── TAKE animation: cards slide off ──
+    // ── TAKE animation: a hand picks the cards up and carries them off ──
     if (phase === PH.TAKE && moveCards.length > 0) {
-      const t = easeInOut(clamp01(elapsed / T_TAKE));
+      const t = clamp01(elapsed / T_TAKE);
       const pos = layout[movePile];
       const offset = cardFanOffset();
-      const pileLen = piles[movePile].length; // still includes cards until tick removes them
+      // piles[movePile] still includes the cards until tick removes them
+      const firstCardY = pos.y + (piles[movePile].length - moveCount) * offset;
+      const handH = 10 * Math.max(1, Math.floor(CW / 14));
 
-      // Hand appears reaching down toward the pile
-      const handScale = Math.max(1, Math.floor(CW / 14));
-      const handH = 10 * handScale;
-      const handStartY = pos.y - handH - 30;
-      const firstCardIdx = pileLen - moveCount;
-      const firstCardY = pos.y + firstCardIdx * offset;
-      const handTargetY = firstCardY - handH - 4;
-      const handY = lerp(handStartY, handTargetY, Math.min(1, t * 2));
-      const handCx = pos.x + CW / 2;
+      // Reach: the hand comes down onto the cards being taken
+      const reach = easeOut(clamp01(t / 0.35));
+      // Carry: hand and cards slide off toward the mover's side of the table
+      const carry = easeInOut(clamp01((t - 0.4) / 0.6));
+      const exitX = activePlayer === 0 ? -CW * 2 : W + CW;
+      const dx = (exitX - pos.x) * carry;
+      const dy = -CH * 0.5 * carry;
 
-      // Draw hand (behind cards when reaching, but we draw it at the right time)
-      if (t < 0.5) {
-        drawHand(handCx, handY, true);
-      }
-
-      // Animate cards sliding up and off
       for (let j = 0; j < moveCards.length; j++) {
         const card = moveCards[j];
-        const cardIdx = firstCardIdx + j;
-        const srcY = pos.y + cardIdx * offset;
-        // Slide upward and fade
-        const slideT = clamp01((t - 0.3) / 0.7);
-        const destY = -CH - 20;
-        const curY = lerp(srcY, destY, easeOut(slideT));
-        const alpha = 1 - slideT;
-
-        ctx.globalAlpha = alpha;
-        drawCardFace(pos.x, curY, card.rank, card.suit);
-        ctx.globalAlpha = 1;
+        drawCardFace(pos.x + dx, firstCardY + j * offset + dy, card.rank, card.suit, null, null, true);
       }
 
-      // Draw hand on top of cards during grab phase
-      if (t >= 0.5) {
-        const grabHandY = lerp(handTargetY, -handH - 20, easeOut(clamp01((t - 0.5) / 0.5)));
-        drawHand(handCx, grabHandY, true);
-      }
+      const handY = lerp(-handH - 10, firstCardY - handH + Math.floor(CH * 0.2), reach) + dy;
+      drawHand(pos.x + CW / 2 + dx, handY, true);
     }
 
     // ── Game over overlay ──
@@ -741,10 +752,10 @@
       ctx.textAlign = 'center';
 
       ctx.fillStyle = P.gold;
-      ctx.font = `bold ${Math.max(13, Math.floor(W * 0.04))}px monospace`;
+      ctx.font = `bold ${Math.max(13, Math.floor(U * 1.6))}px monospace`;
       ctx.fillText('Game Over', W / 2, boxY + boxH * 0.3);
 
-      const fontSize = Math.max(11, Math.floor(W * 0.032));
+      const fontSize = Math.max(11, Math.floor(U * 1.25));
       ctx.font = `bold ${fontSize}px monospace`;
       if (winner === 0) {
         ctx.fillStyle = P.pA;
@@ -754,7 +765,7 @@
         ctx.fillText('Player B wins!', W / 2, boxY + boxH * 0.6);
       }
 
-      ctx.font = `${Math.max(9, Math.floor(W * 0.022))}px monospace`;
+      ctx.font = `${Math.max(9, Math.floor(U * 0.8))}px monospace`;
       ctx.fillStyle = P.muted;
       ctx.fillText(
         `${STRAT_NAMES[stratA]} vs ${STRAT_NAMES[stratB]}`,
@@ -789,6 +800,7 @@
   }
 
   function init() {
+    updateScore();   // fill the score bar first so resize() sees its height
     resize();
     window.addEventListener('resize', () => {
       resize();

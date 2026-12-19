@@ -2,10 +2,22 @@
   "title": { "en": "Courses", "fr": "Cours", "es": "Cursos" },
   "sections": [
     {
-      "heading": { "en": "University of Pennsylvania", "fr": "Universit\u00e9 de Pennsylvanie", "es": "Universidad de Pensilvania" },
-      "subtitle": { "en": "Ph.D. coursework, 2024\u2013present", "fr": "Cours de doctorat, 2024\u2013pr\u00e9sent", "es": "Cursos de doctorado, 2024\u2013presente" },
-      "note": { "en": "Course details to be updated.", "fr": "D\u00e9tails des cours \u00e0 mettre \u00e0 jour.", "es": "Detalles por actualizar." },
-      "courses": []
+      "heading": { "en": "Teaching at University of Pennsylvania", "fr": "Enseignement \u00e0 l\u2019Universit\u00e9 de Pennsylvanie", "es": "Ense\u00f1anza en la Universidad de Pensilvania" },
+      "subtitle": { "en": "Teaching Assistant", "fr": "Assistant d\u2019enseignement", "es": "Asistente de ense\u00f1anza" },
+      "courses": [
+        {
+          "title": { "en": "Math 1080: Calculus, Mathematics of Change, Part II", "fr": "Math 1080 : Calcul, math\u00e9matiques du changement, partie II", "es": "Math 1080: C\u00e1lculo, matem\u00e1ticas del cambio, parte II" },
+          "meta": "Penn"
+        },
+        {
+          "title": { "en": "Math 2400: Calculus, Part III", "fr": "Math 2400 : Calcul, partie III", "es": "Math 2400: C\u00e1lculo, parte III" },
+          "meta": "Penn"
+        },
+        {
+          "title": { "en": "Math 4200: Ordinary Differential Equations", "fr": "Math 4200 : \u00c9quations diff\u00e9rentielles ordinaires", "es": "Math 4200: Ecuaciones diferenciales ordinarias" },
+          "meta": "Penn"
+        }
+      ]
     },
     {
       "heading": { "en": "Teaching at University of Southern California", "fr": "Enseignement \u00e0 l\u2019Universit\u00e9 de Californie du Sud", "es": "Ense\u00f1anza en la Universidad del Sur de California" },

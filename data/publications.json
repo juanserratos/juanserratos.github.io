@@ -5,6 +5,13 @@
       "heading": { "en": "Articles", "fr": "Articles", "es": "Art\u00edculos" },
       "articles": [
         {
+          "number": 3,
+          "authors": "Juan Serratos",
+          "title": "A note on Ax–Grothendieck and Lefschetz",
+          "venue": { "en": "Preprint, 2026.", "fr": "Prépublication, 2026.", "es": "Preprint, 2026." },
+          "link": { "url": "/ax-grothendieck-lefschetz.pdf", "label": "PDF" }
+        },
+        {
           "number": 2,
           "authors": "Jim Brown, Juan Serratos, Uma Tikekar, Johnthan Webb",
           "title": "Lattices and their associated theta series for linear codes defined over $\\mathbf{F}_8$",
