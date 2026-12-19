@@ -163,7 +163,7 @@
     const backLink = document.getElementById('backLink');
 
     function formatDate(dateStr) {
-      const date = new Date(dateStr);
+      const date = new Date(dateStr + 'T00:00:00');  // local date; a bare YYYY-MM-DD is read as UTC
       const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       return `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
     }
@@ -182,15 +182,19 @@
         entry.addEventListener('click', () => loadPost(post));
         postsGrid.appendChild(entry);
       });
+      if (posts.length === 0) {
+        postsGrid.innerHTML = '<p style="color: var(--muted);">No posts yet.</p>';
+      }
     }
 
-    function loadPost(post) {
+    // push=false when the URL already shows this view (page load, Back/Forward)
+    function loadPost(post, push = true) {
       postList.style.display = 'none';
       postView.style.display = 'block';
       document.getElementById('postTitle').textContent = post.title;
       document.getElementById('postDate').textContent = formatDate(post.date);
       document.getElementById('readTime').textContent = post.readTime;
-      history.pushState({ post: post.file }, post.title, `?post=${post.file}`);
+      if (push) history.pushState({ post: post.file }, post.title, `?post=${post.file}`);
       fetch(`posts/${post.file}.md`)
         .then(r => r.text())
         .then(text => {
@@ -218,20 +222,20 @@
         });
     }
 
-    function showList() {
+    function showList(push = true) {
       postList.style.display = 'block';
       postView.style.display = 'none';
       renderPosts();
-      history.pushState(null, '', 'index.html');
+      if (push) history.pushState(null, '', 'index.html');
     }
 
-    backLink.addEventListener('click', showList);
+    backLink.addEventListener('click', () => showList());
 
     const params = new URLSearchParams(window.location.search);
     const postParam = params.get('post');
     if (postParam) {
       const post = posts.find(p => p.file === postParam);
-      if (post) loadPost(post);
+      if (post) loadPost(post, false);
       else renderPosts();
     } else {
       renderPosts();
@@ -240,9 +244,9 @@
     window.addEventListener('popstate', (event) => {
       if (event.state && event.state.post) {
         const post = posts.find(p => p.file === event.state.post);
-        if (post) loadPost(post);
+        if (post) loadPost(post, false);
       } else {
-        showList();
+        showList(false);
         renderPosts();
       }
     });

@@ -196,7 +196,7 @@
       for (let x = 0; x < cols; x++) {
         const cell = grid[y][x];
         cell.age++;
-        if (cell.state !== 0) {
+        if (cell.state !== 0 && cell.age < 1000) {  // fully faded cells draw nothing
           const intensity = Math.min(1, cell.visits / 10);
           const fade = Math.max(0, 1 - cell.age / 1000);
           if (cell.visits > 5) {

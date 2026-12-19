@@ -115,7 +115,7 @@
           h += '<span class="pub-title">' + a.title + '</span><br>';
           h += '<span class="pub-venue">' + t(a.venue) + '</span>';
           if (a.link) {
-            h += '<br><a href="' + a.link.url + '">&rsaquo; ' + esc(a.link.label) + '</a>';
+            h += '<br><a href="' + a.link.url + '">&rsaquo;&nbsp;' + esc(a.link.label) + '</a>';
           }
           h += '</div>';
         });
@@ -138,14 +138,19 @@
       var tagClass = b.status === 'reading'  ? 'tag-reading' :
                      b.status === 'read'     ? 'tag-finished' :
                                                'tag-want';
+      // Only books with notes expand; without notes the "+" would open nothing
+      var hasNotes = !!b.notes;
       h += '<div class="book-entry">';
-      h += '<div class="book-header" onclick="this.parentElement.classList.toggle(\'open\')">';
-      h += '<span class="book-toggle">+</span>';
+      h += hasNotes
+        ? '<div class="book-header" role="button" tabindex="0" onclick="this.parentElement.classList.toggle(\'open\')"' +
+          ' onkeydown="if (event.key === \'Enter\' || event.key === \' \') { event.preventDefault(); this.click(); }">'
+        : '<div class="book-header" style="cursor: default;">';
+      h += '<span class="book-toggle"' + (hasNotes ? '' : ' style="visibility: hidden;"') + '>+</span>';
       h += '<span class="book-title">' + esc(b.title) + '</span>';
       h += '<span class="book-author">' + esc(b.author) + '</span>';
       h += '<span class="book-tag ' + tagClass + '">' + t(b.statusLabel) + '</span>';
       h += '</div>';
-      h += '<div class="book-notes"><p>' + (b.notes || '') + '</p></div>';
+      if (hasNotes) h += '<div class="book-notes"><p>' + b.notes + '</p></div>';
       h += '</div>';
     });
 
@@ -192,7 +197,7 @@
           h += '<p style="margin-top: 4px; font-size: 0.95em;">';
           h += t(e.description);
           if (e.link) {
-            h += ' <a href="' + e.link.url + '">&rsaquo; ' + t(e.link.label) + '</a>';
+            h += ' <a href="' + e.link.url + '">&rsaquo;&nbsp;' + t(e.link.label) + '</a>';
           }
           h += '</p>';
         }

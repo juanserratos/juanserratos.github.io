@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -7,18 +8,6 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
-
-  <script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-      tex2jax: {
-        inlineMath: [['$','$'], ["\\(","\\)"]],
-        processEscapes: true
-      }
-    });
-  </script>
-  <script type="text/javascript"
-          src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-  </script>
 
   <style>
     :root {
@@ -195,7 +184,7 @@
     @keyframes fadeIn { to { opacity: 1; } }
 
     @media (max-width: 768px) {
-      html, body { overflow: auto; }
+      html, body { height: auto; overflow: visible; }
       .page-layout { flex-direction: column; height: auto; min-height: 100vh; }
       .hero-panel { min-height: 60vh; }
       .hero-content { padding: 40px 24px 16px 24px; }
@@ -211,8 +200,20 @@
       .sidebar-header { margin-bottom: 16px; }
       .sidebar nav ul { display: flex; flex-wrap: wrap; gap: 8px 16px; }
       .sidebar nav ul li { margin-bottom: 0; }
+      .sidebar-lang a { display: inline-block; padding: 5px 3px; }
+      .sidebar nav ul li a { display: inline-block; padding: 5px 0; }
       .sidebar-footer { padding-top: 12px; }
       #antContainer { width: 100vw; height: 60vh; }
+    }
+
+    /* Short windows (e.g. a phone held sideways): let the page scroll
+       instead of clipping the quote and the menu */
+    @media (max-height: 500px) and (min-width: 769px) {
+      html, body { height: auto; overflow: visible; }
+      .page-layout { height: auto; min-height: 100vh; }
+      .sidebar { height: auto; min-height: 100vh; }
+      .hero-content { padding-top: 40px; }
+      .hero-quote { margin-top: 40px; padding-bottom: 40px; }
     }
   </style>
 </head>
