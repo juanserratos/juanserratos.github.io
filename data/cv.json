@@ -7,8 +7,8 @@
         {
           "institution": { "en": "University of Pennsylvania", "fr": "Universit\u00e9 de Pennsylvanie", "es": "Universidad de Pensilvania" },
           "location": { "en": "Philadelphia, USA", "fr": "Philadelphie, \u00c9tats-Unis", "es": "Filadelfia, EE.UU." },
-          "role": { "en": "Ph.D. in Mathematics", "fr": "Ph.D. en math\u00e9matiques", "es": "Doctorado en Matem\u00e1ticas" },
-          "date": { "en": "Advised by Florian Pop \u2014 December 2028 (expected)", "fr": "Conseill\u00e9 par Florian Pop \u2014 d\u00e9cembre 2028 (pr\u00e9vu)", "es": "Asesorado por Florian Pop \u2014 Diciembre 2028 (esperado)" }
+          "role": { "en": "Ph.D. in Mathematics (GPA: 3.93)", "fr": "Ph.D. en math\u00e9matiques (GPA : 3,93)", "es": "Doctorado en Matem\u00e1ticas (GPA: 3.93)" },
+          "date": { "en": "Advised by Florian Pop \u2014 May 2029 (expected)", "fr": "Conseill\u00e9 par Florian Pop \u2014 mai 2029 (pr\u00e9vu)", "es": "Asesorado por Florian Pop \u2014 Mayo 2029 (esperado)" }
         },
         {
           "institution": { "en": "University of Southern California (USC)", "fr": "Universit\u00e9 de Californie du Sud (USC)", "es": "Universidad del Sur de California (USC)" },
@@ -36,6 +36,10 @@
         {
           "institution": { "en": "Magna Cum Laude", "fr": "Magna Cum Laude", "es": "Magna Cum Laude" },
           "role": { "en": "University of Southern California", "fr": "Universit\u00e9 de Californie du Sud", "es": "Universidad del Sur de California" }
+        },
+        {
+          "institution": { "en": "NSA REU Grant/Fellow", "fr": "Boursier REU de la NSA", "es": "Becario REU de la NSA" },
+          "role": { "en": "Occidental College", "fr": "Occidental College", "es": "Occidental College" }
         }
       ]
     },
@@ -45,23 +49,20 @@
         {
           "institution": { "en": "Goldman Sachs", "fr": "Goldman Sachs", "es": "Goldman Sachs" },
           "location": { "en": "New York, NY", "fr": "New York, NY", "es": "Nueva York, NY" },
-          "role": { "en": "Incoming Quantitative Strategist Intern", "fr": "Stagiaire en strat\u00e9gie quantitative", "es": "Pasante de estrategia cuantitativa" },
+          "role": { "en": "Quantitative Strategist Intern", "fr": "Stagiaire en strat\u00e9gie quantitative", "es": "Pasante de estrategia cuantitativa" },
           "date": { "en": "June 2025 \u2013 August 2025", "fr": "Juin 2025 \u2013 ao\u00fbt 2025", "es": "Junio 2025 \u2013 Agosto 2025" },
           "bullets": {
             "en": [
-              "Developing and optimizing quantitative models to support trading strategies in the Synthetic Product Group (SPG), Equities.",
-              "Focus on developing risk analytics and optimization tools to enhance trading desk risk management and profitability.",
-              "Collaborating with traders, quants, and engineers to refine risk measurement methodologies and capital efficiency strategies."
+              "Rotation 1: Equities, Synthetic Products Group (SPG)<ul><li>Built an internal trading/analytics tool (Python + in-house technologies) to track ETF index rebalances, project constituent/weight changes from index rules. Performed exploratory analysis of rebalance discrepancies.</li></ul>",
+              "Rotation 2: FICC, Systematic Credit<ul><li>Analyzed IG and HY bond microstructure-liquidity for trade-size effects around desk executions; quantified slippage and market impact vs. executed volume/notional.</li><li>Built the research dataset and engineered features; trained models to extract signal from noisy microstructure. Resulting work will jump start a long-term project in dynamic market making pricing for large trades in IG bonds.</li></ul>"
             ],
             "fr": [
-              "D\u00e9veloppement et optimisation de mod\u00e8les quantitatifs pour soutenir les strat\u00e9gies de trading dans le Synthetic Product Group (SPG), Actions.",
-              "Accent sur le d\u00e9veloppement d\u2019outils d\u2019analyse de risque et d\u2019optimisation pour am\u00e9liorer la gestion des risques et la rentabilit\u00e9 du desk de trading.",
-              "Collaboration avec des traders, quants et ing\u00e9nieurs pour affiner les m\u00e9thodologies de mesure des risques et les strat\u00e9gies d\u2019efficacit\u00e9 du capital."
+              "Rotation 1 : Actions, Synthetic Products Group (SPG)<ul><li>D\u00e9veloppement d\u2019un outil interne de trading et d\u2019analyse (Python + technologies internes) pour suivre les r\u00e9\u00e9quilibrages d\u2019indices d\u2019ETF et projeter les changements de composition et de pond\u00e9ration \u00e0 partir des r\u00e8gles d\u2019indice. Analyse exploratoire des \u00e9carts de r\u00e9\u00e9quilibrage.</li></ul>",
+              "Rotation 2 : FICC, Systematic Credit<ul><li>Analyse de la microstructure et de la liquidit\u00e9 des obligations IG et HY pour mesurer l\u2019effet de la taille des transactions autour des ex\u00e9cutions du desk ; quantification du slippage et de l\u2019impact de march\u00e9 en fonction du volume et du notionnel ex\u00e9cut\u00e9s.</li><li>Construction du jeu de donn\u00e9es de recherche et ing\u00e9nierie des variables ; entra\u00eenement de mod\u00e8les pour extraire un signal d\u2019une microstructure bruit\u00e9e. Ces travaux lanceront un projet \u00e0 long terme de tarification dynamique de la tenue de march\u00e9 pour les transactions de grande taille sur les obligations IG.</li></ul>"
             ],
             "es": [
-              "Desarrollo y optimizaci\u00f3n de modelos cuantitativos para apoyar estrategias de negociaci\u00f3n en el Grupo de Productos Sint\u00e9ticos (SPG), Renta Variable.",
-              "Enfoque en el desarrollo de herramientas de an\u00e1lisis de riesgo y optimizaci\u00f3n para mejorar la gesti\u00f3n de riesgos y la rentabilidad de la mesa de negociaci\u00f3n.",
-              "Colaboraci\u00f3n con traders, analistas cuantitativos e ingenieros para perfeccionar metodolog\u00edas de medici\u00f3n de riesgo y estrategias de eficiencia de capital."
+              "Rotaci\u00f3n 1: Renta Variable, Synthetic Products Group (SPG)<ul><li>Desarrollo de una herramienta interna de negociaci\u00f3n y an\u00e1lisis (Python + tecnolog\u00edas internas) para seguir los rebalanceos de \u00edndices de ETF y proyectar cambios de componentes y ponderaciones a partir de las reglas del \u00edndice. An\u00e1lisis exploratorio de discrepancias en los rebalanceos.</li></ul>",
+              "Rotaci\u00f3n 2: FICC, Systematic Credit<ul><li>An\u00e1lisis de la microestructura y liquidez de bonos IG y HY para medir el efecto del tama\u00f1o de las operaciones en torno a las ejecuciones de la mesa; cuantificaci\u00f3n del deslizamiento y del impacto de mercado frente al volumen y nocional ejecutados.</li><li>Construcci\u00f3n del conjunto de datos de investigaci\u00f3n e ingenier\u00eda de variables; entrenamiento de modelos para extraer se\u00f1al de una microestructura ruidosa. Este trabajo impulsar\u00e1 un proyecto a largo plazo de fijaci\u00f3n din\u00e1mica de precios de creaci\u00f3n de mercado para grandes operaciones en bonos IG.</li></ul>"
             ]
           }
         },
@@ -133,26 +134,6 @@
               "Seleccionado como 1 de 6 becarios de investigaci\u00f3n en un proyecto de 10 semanas financiado por la NSA centrado en un problema de inform\u00e1tica te\u00f3rica en Occidental College.",
               "Investigaci\u00f3n original en teor\u00eda de c\u00f3digos algebraicos, utilizando teor\u00eda algebraica de n\u00fameros para demostrar nuevos teoremas que proporcionan evidencia significativa hacia la resoluci\u00f3n de un problema clave en inform\u00e1tica te\u00f3rica.",
               "Art\u00edculo aceptado para presentaci\u00f3n en JMM 2024; actualmente en preparaci\u00f3n para publicaci\u00f3n."
-            ]
-          }
-        },
-        {
-          "institution": { "en": "University of Southern California", "fr": "Universit\u00e9 de Californie du Sud", "es": "Universidad del Sur de California" },
-          "location": { "en": "Los Angeles, CA", "fr": "Los Angeles, CA", "es": "Los \u00c1ngeles, CA" },
-          "role": { "en": "Undergraduate Researcher", "fr": "Chercheur de premier cycle", "es": "Investigador de pregrado" },
-          "date": { "en": "August 2022 \u2013 December 2022, August 2023 \u2013 December 2023", "fr": "Ao\u00fbt 2022 \u2013 d\u00e9cembre 2022, ao\u00fbt 2023 \u2013 d\u00e9cembre 2023", "es": "Agosto 2022 \u2013 Diciembre 2022, Agosto 2023 \u2013 Diciembre 2023" },
-          "bullets": {
-            "en": [
-              "Directed research with Anne Dranowski: representation theory, the geometric Langlands program, Galois representations, and perverse sheaves. Final project on Fontaine\u2019s <em>p</em>-adic period ring B<sub>dR</sub>.",
-              "Directed research with Aravind Asok: modern algebraic geometry for the Weil Conjectures and \u00e9tale cohomology."
-            ],
-            "fr": [
-              "Recherche dirig\u00e9e avec Anne Dranowski : th\u00e9orie des repr\u00e9sentations, programme de Langlands g\u00e9om\u00e9trique, repr\u00e9sentations galoisiennes et faisceaux pervers. Projet final sur l\u2019anneau de p\u00e9riodes <em>p</em>-adiques B<sub>dR</sub> de Fontaine.",
-              "Recherche dirig\u00e9e avec Aravind Asok : g\u00e9om\u00e9trie alg\u00e9brique moderne pour les conjectures de Weil et la cohomologie \u00e9tale."
-            ],
-            "es": [
-              "Investigaci\u00f3n dirigida con Anne Dranowski: teor\u00eda de representaciones, el programa geom\u00e9trico de Langlands, representaciones de Galois y haces perversos. Proyecto final sobre el anillo de periodos <em>p</em>-\u00e1dicos B<sub>dR</sub> de Fontaine.",
-              "Investigaci\u00f3n dirigida con Aravind Asok: geometr\u00eda algebraica moderna para las conjeturas de Weil y cohomolog\u00eda \u00e9tale."
             ]
           }
         }

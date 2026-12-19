@@ -7,8 +7,8 @@
         {
           "number": 3,
           "authors": "Juan Serratos",
-          "title": "A note on Ax–Grothendieck and Lefschetz",
-          "venue": { "en": "Preprint, 2026.", "fr": "Prépublication, 2026.", "es": "Preprint, 2026." },
+          "title": "A note on Ax\u2013Grothendieck and Lefschetz",
+          "venue": { "en": "Preprint, 2026.", "fr": "Pr\u00e9publication, 2026.", "es": "Preprint, 2026." },
           "link": { "url": "/ax-grothendieck-lefschetz.pdf", "label": "PDF" }
         },
         {
